@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Picture Vocabulary Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-light">
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container-xl d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <span class="navbar-brand fw-bold mb-0">Picture Vocabulary Studio</span>
+                <a href="analysis.html" class="btn btn-sm btn-info fw-bold">
+                    📊 Memory Analysis
+                </a>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <!-- Language Mode -->
+                <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-light lang-btn active" data-lang="hindi">हिंदी</button>
+                    <button type="button" class="btn btn-outline-light lang-btn" data-lang="both">Both</button>
+                    <button type="button" class="btn btn-outline-light lang-btn" data-lang="english">English</button>
+                </div>
+
+                <!-- Recall Mode Toggle -->
+                <button id="btnRecallToggle" type="button" class="btn btn-sm btn-outline-info">
+                    Recall Mode: OFF
+                </button>
+
+                <!-- Add Word Modal Button -->
+                <button type="button" class="btn btn-sm btn-warning fw-semibold" data-bs-toggle="modal"
+                    data-bs-target="#addWordModal">
+                    + नया शब्द
+                </button>
+
+                <!-- Reset Progress -->
+                <button id="btnResetSrs" type="button" class="btn btn-sm btn-outline-danger">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-xl py-4">
+        <!-- Search, Category Filter & Auto-Slider Bar -->
+        <div class="row g-2 align-items-center mb-3">
+            <div class="col-md-4">
+                <input id="searchInput" type="search" class="form-control form-control-sm"
+                    placeholder="Word ya meaning khojein (e.g. Prism, ग्रहण)..." />
+            </div>
+            <div class="col-md-3">
+                <select id="categorySelect" class="form-select form-select-sm">
+                    <option value="All">All Categories (सभी)</option>
+                </select>
+            </div>
+            <div class="col-md-5 d-flex flex-wrap justify-content-md-end align-items-center gap-2">
+                <button id="btnAutoSlider" type="button" class="btn btn-sm btn-success fw-semibold">
+                    Auto-Slider: OFF
+                </button>
+                <span id="dueBadge" class="badge bg-primary">Due: 0</span>
+                <span id="slideCounter" class="badge bg-secondary">1 / 1</span>
+            </div>
+        </div>
+
+        <!-- Main Vocabulary Slide Card -->
+        <div id="slideCard" class="card shadow-sm border-0 rounded-4 overflow-hidden mb-3">
+            <div class="row g-0">
+                <!-- Left: Picture / SVG -->
+                <div
+                    class="col-md-5 bg-white border-end p-4 d-flex flex-column align-items-center justify-content-center position-relative">
+                    <span id="cardCategory"
+                        class="badge bg-indigo-subtle text-primary border position-absolute top-0 start-0 m-3">Category</span>
+                    <span id="cardStatus"
+                        class="badge bg-info-subtle text-dark border position-absolute top-0 end-0 m-3">New</span>
+
+                    <div id="visualBox" class="visual-box my-3"></div>
+
+                    <small id="speakingIndicator" class="text-primary fw-semibold opacity-0">
+                        🔊 Speaking...
+                    </small>
+                </div>
+
+                <!-- Right: Word, Audio Controls, Meaning & Example -->
+                <div class="col-md-7 p-4 d-flex flex-column justify-content-between bg-white">
+                    <div>
+                        <!-- 1. Word Header -->
+                        <div id="stageWord" class="p-2 rounded-3 mb-2 stage-box">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                <div>
+                                    <h2 id="wordMain" class="h3 fw-bold mb-0 d-inline">Canopy</h2>
+                                    <span id="wordSub"
+                                        class="badge bg-success-subtle text-success fs-6 ms-2">छतरी</span>
+                                    <span id="wordPos" class="badge bg-light text-dark border ms-1">noun</span>
+                                </div>
+                                <button id="btnSpeakWord" type="button" class="btn btn-sm btn-outline-primary">
+                                    🔊 Word
+                                </button>
+                            </div>
+                            <small id="wordPhonetic" class="text-muted">/ˈkæn.ə.pi/</small>
+                        </div>
+
+                        <!-- Audio Slide Player & Speed -->
+                        <div class="d-flex flex-wrap align-items-center gap-2 bg-light p-2 rounded-3 border mb-3">
+                            <button id="btnPlaySequence" type="button" class="btn btn-sm btn-primary fw-semibold">
+                                ▶ Play Full Slide
+                            </button>
+                            <button id="btnStopAudio" type="button" class="btn btn-sm btn-outline-secondary">
+                                ⏹ Stop
+                            </button>
+                            <div class="ms-auto d-flex align-items-center gap-1">
+                                <label for="speedSelect" class="small fw-semibold mb-0">Speed:</label>
+                                <select id="speedSelect" class="form-select form-select-sm w-auto">
+                                    <option value="0.5">0.5x</option>
+                                    <option value="0.75">0.75x</option>
+                                    <option value="1" selected>1.0x</option>
+                                    <option value="1.25">1.25x</option>
+                                    <option value="1.5">1.5x</option>
+                                    <option value="1.75">1.75x</option>
+                                    <option value="2">2.0x</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Recall Mode Hidden Box -->
+                        <div id="recallBox"
+                            class="alert alert-warning d-none justify-content-between align-items-center py-2">
+                            <span class="small fw-semibold">अर्थ छिपा हुआ है (पहले खुद याद करें)</span>
+                            <button id="btnReveal" type="button" class="btn btn-sm btn-dark">Reveal</button>
+                        </div>
+
+                        <!-- 2. Meaning & 3. Description / Example -->
+                        <div id="meaningContainer">
+                            <div id="stageMeaning" class="p-2 rounded-3 mb-2 bg-light border stage-box">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="small fw-bold text-success">Meaning (अर्थ)</span>
+                                    <button id="btnSpeakMeaning" type="button"
+                                        class="btn btn-link btn-sm p-0 text-decoration-none">🔊 Speak</button>
+                                </div>
+                                <p id="wordMeaning" class="fw-bold mb-0 mt-1"></p>
+                            </div>
+
+                            <div id="stageDesc" class="p-2 rounded-3 bg-light border stage-box">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="small fw-bold text-primary">Description &amp; Example</span>
+                                    <button id="btnSpeakDesc" type="button"
+                                        class="btn btn-link btn-sm p-0 text-decoration-none">🔊 Speak</button>
+                                </div>
+                                <p id="wordDef" class="small mb-1 mt-1"></p>
+                                <p id="wordExample" class="small text-muted fst-italic mb-0"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="d-flex justify-content-between align-items-center pt-3 mt-3 border-top">
+                        <button id="btnPrev" type="button" class="btn btn-sm btn-outline-dark px-3">← Previous</button>
+                        <small class="text-muted">Keys: 1-4 Rate • Space Reveal/Speak • ←/→ Slide</small>
+                        <button id="btnNext" type="button" class="btn btn-sm btn-dark px-3">Next →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anki Spaced Repetition Rating Footer -->
+            <div class="card-footer bg-body-secondary border-top py-3">
+                <div class="row g-2 text-center">
+                    <div class="col-3">
+                        <div id="intAgain" class="small text-muted fw-semibold">&lt;10m</div>
+                        <button type="button" class="btn btn-sm btn-outline-danger w-100 fw-bold rate-btn"
+                            data-rate="again">1. Again</button>
+                    </div>
+                    <div class="col-3">
+                        <div id="intHard" class="small text-muted fw-semibold">4d</div>
+                        <button type="button" class="btn btn-sm btn-outline-warning text-dark w-100 fw-bold rate-btn"
+                            data-rate="hard">2. Hard</button>
+                    </div>
+                    <div class="col-3">
+                        <div id="intGood" class="small text-muted fw-semibold">12d</div>
+                        <button type="button" class="btn btn-sm btn-outline-success w-100 fw-bold rate-btn"
+                            data-rate="good">3. Good</button>
+                    </div>
+                    <div class="col-3">
+                        <div id="intEasy" class="small text-muted fw-semibold">36d</div>
+                        <button type="button" class="btn btn-sm btn-outline-primary w-100 fw-bold rate-btn"
+                            data-rate="easy">4. Easy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Mini Banner for Full Analysis Page -->
+        <div
+            class="card shadow-sm border-0 rounded-4 p-3 bg-white d-flex flex-md-row justify-content-between align-items-center gap-3">
+            <div>
+                <span class="fw-bold">Quick Status:</span>
+                <span class="badge bg-success ms-1">याद हो गए (Mastered): <span id="miniMastered">0</span></span>
+                <span class="badge bg-warning text-dark ms-1">सीख रहे हैं (Learning): <span
+                        id="miniLearning">0</span></span>
+                <span class="badge bg-danger ms-1">कमज़ोर / नए: <span id="miniWeak">0</span></span>
+            </div>
+            <a href="analysis.html" class="btn btn-sm btn-primary fw-semibold">
+                विस्तृत Recall Analysis देखें →
+            </a>
+        </div>
+    </main>
+
+    <!-- Add Custom Word Modal -->
+    <div class="modal fade" id="addWordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form id="addWordForm" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">नया शब्द जोड़ें (Add Word)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body row g-2">
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">English Word *</label>
+                        <input id="inpWord" type="text" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">हिंदी शब्द *</label>
+                        <input id="inpHindi" type="text" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">Category</label>
+                        <input id="inpCategory" type="text" class="form-control form-control-sm" value="Everyday" />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">Part of Speech</label>
+                        <input id="inpPos" type="text" class="form-control form-control-sm" value="noun" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Short Hindi Meaning *</label>
+                        <input id="inpNote" type="text" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Definition (English/Hindi)</label>
+                        <input id="inpDef" type="text" class="form-control form-control-sm" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-bold">Example Sentence</label>
+                        <input id="inpExample" type="text" class="form-control form-control-sm" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-sm btn-primary">Save Word</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

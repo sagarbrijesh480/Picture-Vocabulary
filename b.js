@@ -1,0 +1,72 @@
+const INITIAL_VOCABULARY = [
+  {
+    id: "canopy",
+    word: "Canopy",
+    hindiWord: "छतरी / वितान",
+    pos: "noun",
+    phonetic: "/ˈkæn.ə.pi/",
+    category: "Nature",
+    hindiNote: "जंगल के ऊँचे पेड़ों की पत्तियों से बनी ऊपरी छतरी",
+    definition: "The upper layer formed by the crowns of tall trees in a forest.",
+    hindiDefinition: "जंगल में ऊँचे पेड़ों की पत्तियों से बनी ऊपरी परत या छत।",
+    example: "Sunlight filtered through the green canopy onto the forest floor.",
+    hindiExample: "हरी-भरी छतरी से छनकर सूरज की रोशनी ज़मीन पर पड़ी।",
+    visual: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="75" fill="#dcfce7"/><rect x="92" y="105" width="16" height="55" rx="4" fill="#92400e"/><circle cx="100" cy="85" r="45" fill="#16a34a"/><circle cx="72" cy="95" r="30" fill="#22c55e"/><circle cx="128" cy="95" r="30" fill="#15803d"/></svg>`
+  },
+  {
+    id: "prism",
+    word: "Prism",
+    hindiWord: "प्रिज़्म",
+    pos: "noun",
+    phonetic: "/ˈprɪz.əm/",
+    category: "Science",
+    hindiNote: "सफेद रोशनी को सात रंगों में बाँटने वाला पारदर्शी काँच",
+    definition: "A transparent object that bends and separates white light into colors.",
+    hindiDefinition: "पारदर्शी काँच जो सफेद प्रकाश को इंद्रधनुष के रंगों में बाँटता है।",
+    example: "A glass prism split the beam of white light into a rainbow.",
+    hindiExample: "काँच के प्रिज़्म ने सफेद रोशनी को इंद्रधनुष में बाँट दिया।",
+    visual: `<svg viewBox="0 0 200 200"><line x1="16" y1="118" x2="76" y2="104" stroke="#f59e0b" stroke-width="5"/><polygon points="100,38 56,146 144,146" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/><line x1="130" y1="92" x2="184" y2="70" stroke="#ef4444" stroke-width="4"/><line x1="135" y1="108" x2="185" y2="96" stroke="#eab308" stroke-width="4"/><line x1="140" y1="125" x2="184" y2="128" stroke="#22c55e" stroke-width="4"/></svg>`
+  },
+  {
+    id: "compass",
+    word: "Compass",
+    hindiWord: "दिशासूचक यंत्र",
+    pos: "noun",
+    phonetic: "/ˈkʌm.pəs/",
+    category: "Everyday",
+    hindiNote: "उत्तर और अन्य दिशाएँ बताने वाला चुंबकीय यंत्र",
+    definition: "An instrument with a magnetized pointer that shows magnetic north.",
+    hindiDefinition: "चुंबकीय सुई वाला यंत्र जो उत्तर और अन्य दिशाएँ दिखाता है।",
+    example: "Hikers checked their compass before choosing the trail.",
+    hindiExample: "यात्रियों ने रास्ता चुनने से पहले दिशासूचक यंत्र देखा।",
+    visual: `<svg viewBox="0 0 200 200"><circle cx="100" cy="105" r="65" fill="#f8fafc" stroke="#334155" stroke-width="6"/><text x="100" y="65" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">N</text><polygon points="100,72 108,105 92,105" fill="#ef4444"/><polygon points="100,138 108,105 92,105" fill="#1e293b"/></svg>`
+  },
+  {
+    id: "eclipse",
+    word: "Eclipse",
+    hindiWord: "ग्रहण",
+    pos: "noun",
+    phonetic: "/ɪˈklɪps/",
+    category: "Astronomy",
+    hindiNote: "एक खगोलीय पिंड की छाया दूसरे पिंड पर पड़ना",
+    definition: "An event where one celestial body moves into the shadow of another.",
+    hindiDefinition: "खगोलीय घटना जिसमें एक आकाशीय पिंड की छाया दूसरे पर पड़ती है।",
+    example: "Thousands gathered to watch the total solar eclipse.",
+    hindiExample: "पूर्ण सूर्य ग्रहण देखने के लिए हज़ारों लोग एकत्र हुए।",
+    visual: `<svg viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="24" fill="#0f172a"/><circle cx="100" cy="100" r="44" fill="#f59e0b"/><circle cx="112" cy="94" r="40" fill="#1e293b"/></svg>`
+  },
+  {
+    id: "algorithm",
+    word: "Algorithm",
+    hindiWord: "एल्गोरिदम",
+    pos: "noun",
+    phonetic: "/ˈæl.ɡə.rɪ.ðəm/",
+    category: "Computing",
+    hindiNote: "किसी समस्या को हल करने के चरणबद्ध नियम",
+    definition: "A step-by-step set of rules used to solve a problem or compute.",
+    hindiDefinition: "समस्या हल करने या गणना करने के चरणबद्ध निर्देशों का समूह।",
+    example: "A sorting algorithm arranges names in alphabetical order.",
+    hindiExample: "सॉर्टिंग एल्गोरिदम नामों को वर्णानुक्रम में लगाता है।",
+    visual: `<svg viewBox="0 0 200 200"><rect x="25" y="30" width="150" height="140" rx="20" fill="#e0e7ff"/><rect x="65" y="48" width="70" height="26" rx="8" fill="#4f46e5"/><line x1="100" y1="74" x2="100" y2="96" stroke="#4f46e5" stroke-width="4"/><polygon points="100,96 135,118 100,140 65,118" fill="#0ea5e9"/></svg>`
+  }
+];
